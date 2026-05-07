@@ -1,0 +1,114 @@
+================================================================================
+  ALPR / LSPD — instrukcja instalacji (Windows)
+================================================================================
+
+CO TO ROBI
+----------
+Program w tle czeka na uruchomienie gry (GTA5.exe / lista w config.ini), potem
+po naciśnięciu skrótu klawiszowego (np. ze Stream Deck) odczytuje z ekranu
+model auta, tablice i lokalizację (ALPR) oraz wpisuje gotową komendę do czatu.
+
+WYMAGANIA
+---------
+• Windows 10 / 11
+• Gra w rozdzielczości 1920×1080 (współrzędne OCR są pod ten tryb)
+• Python 3.10 lub nowszy z https://www.python.org/downloads/
+  Przy instalacji ZAZNACZ: „Add python.exe to PATH”.
+
+
+KROK 1 — ROZPAKOWANIE
+---------------------
+Rozpakuj cały folder w dowolne miejsce, np.:
+  C:\ALPR
+Nie usuwaj plików z środka. Ważne pliki:
+  • alpr_service.py
+  • alpr_ocr.py
+  • config.ini
+  • requirements.txt
+  • Start_ALPR.bat
+
+
+KROK 2 — BIBLIOTEKI PYTHONA
+---------------------------
+1. Otwórz CMD lub PowerShell.
+2. Wejdź do folderu z programem, np.:
+     cd C:\ALPR
+3. Zainstaluj zależności:
+     pip install -r requirements.txt
+
+Jeśli „pip” nie działa, spróbuj:
+     py -3 -m pip install -r requirements.txt
+
+
+KROK 3 — CONFIG (OPCJONALNIE, ALE WARTO)
+-----------------------------------------
+Otwórz plik config.ini w Notatniku.
+
+• hotkey — globalny skrót (np. ctrl+shift+l). Ten SAM skrót ustaw na Stream Deck
+  w akcji „Hotkey”. Jeśli nie masz klawisza F13 na klawiaturze, UŻYJ KOMBINACJI,
+  np. hotkey = ctrl+shift+l
+
+• chat_template — treść wpisywana do czatu. Pola:
+    {model} {tablice} {lokalizacja}
+
+• gta_processes — procesy gry, po przecinku, np.:
+    GTA5.exe, FiveM.exe
+  Grając tylko w story, możesz zostawić samo GTA5.exe.
+
+• wait_for_gta_on_startup / exit_when_gta_closes — domyślnie program czeka na
+  grę i kończy pracę po wyjściu z GTA (następną sesję trzeba znów uruchomić
+  Start_ALPR.bat lub mieć skrót w autostarcie).
+
+
+KROK 4 — URUCHOMIENIE
+---------------------
+Sposób A — dwuklik na:  Start_ALPR.bat
+  (uruchamia program BEZ okna konsoli, jeśli działa pythonw)
+
+Sposób B — z konsoli (żeby widzieć błędy):
+     cd C:\ALPR
+     python alpr_service.py
+
+Pierwsze uruchomienie może chwilę trwać (ładowanie OCR).
+
+
+KROK 5 — STREAM DECK
+--------------------
+Potrzebne są DWIE rzeczy:
+
+1) „Open” (Otwórz) — wskaż plik Start_ALPR.bat
+   → uruchamia serwis w tle (zrób to raz przed grą lub dodaj do autostartu Windows).
+
+2) „Hotkey” — ustaw DOKŁADNIE ten sam skrót co „hotkey” w config.ini
+   → w grze: naciśnięcie = odczyt ALPR + wpisanie komendy.
+
+Po ZAMKNIĘCIU GRY serwis się wyłącza — przed kolejną grą znów uruchom
+Start_ALPR.bat (lub skrót z autostartu przy logowaniu).
+
+
+KROK 6 — AUTOSTART (OPCJONALNIE)
+--------------------------------
+Win+R → wpisz:  shell:startup  → Enter
+Nowy skrót → wskaż Start_ALPR.bat
+Po zalogowaniu Windows program będzie czekał na grę w tle.
+
+
+PROBLEMY
+--------
+• Skrót w grze nie działa — uruchom Start_ALPR.bat lub grę JAKO ADMINISTRATOR
+  (często wymagane przy FiveM).
+
+• „python nie jest rozpoznawany” — Python bez PATH; zainstaluj ponownie z PATH
+  albo edytuj Start_ALPR.bat i wpisz pełną ścieżkę do pythonw.exe.
+
+• Błędy przy braku okna — zobacz plik alpr_service.log w tym samym folderze.
+
+• Zły odczyt tekstu — rozdzielczość musi być 1920×1080; inny monitor/skalowanie
+  Windows wymagałoby zmiany współrzędnych w alpr_ocr.py (dla zaawansowanych).
+
+
+KONTAKT Z OSOBĄ, KTÓRA PRZESŁAŁA FOLDER
+---------------------------------------
+Pytania o dopasowanie serwera RP / komendy w czacie — do autora paczki.
+
+================================================================================

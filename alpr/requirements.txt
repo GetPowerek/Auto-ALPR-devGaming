@@ -1,0 +1,8 @@
+mss>=9.0.1
+Pillow>=10.0.0
+numpy>=1.26.0
+rapidocr-onnxruntime>=1.3.0
+onnxruntime>=1.16.0
+keyboard>=0.13.5
+pyperclip>=1.9.0
+psutil>=5.9.0
